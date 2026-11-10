@@ -1,0 +1,20 @@
+# Microdatos de PISA (OCDE): no se suben, ver README
+*.sav
+*.zip
+*.rds
+CY09_MS_STU_PUF/
+CY09_MS_SCH_PUF/
+salidas_*/
+_descomprimiendo*/
+
+# R y RStudio
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

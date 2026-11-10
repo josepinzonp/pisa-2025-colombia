@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es solo pobreza? Ciencias en Colombia, PISA 2025</title>
+<meta name="description" content="Análisis de PISA 2025 para Colombia: qué se asocia con el puntaje en ciencias además del nivel socioeconómico. José Carlos Pinzón Peña, UNAL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2140; --muted:#5b5e78; --navy:#23235b; --red:#c0392b; --pink:#c8478f;
+    --bg:#ffffff; --soft:#f4f4f8; --line:#e3e3ec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:#fff;padding:56px 0 44px}
+  header .kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;opacity:.8;margin:0 0 10px}
+  header h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:0 0 16px}
+  header p{margin:0;opacity:.92}
+  .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+  .links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:8px 14px;border-radius:6px;font-weight:600;font-size:.95rem}
+  .links a:hover{background:rgba(255,255,255,.12)}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:1.6rem;margin:0 0 14px;color:var(--navy)}
+  h3{font-size:1.15rem;margin:24px 0 6px}
+  .question{font-size:1.2rem;border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:18px 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+  .stat{background:var(--soft);border-radius:10px;padding:18px}
+  .stat b{display:block;font-size:2rem;line-height:1.1;color:var(--navy)}
+  .stat.red b{color:var(--red)}
+  .stat span{font-size:.95rem;color:var(--muted)}
+  figure{margin:26px 0}
+  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+  figcaption{font-size:.92rem;color:var(--muted);margin-top:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:700px){.two{grid-template-columns:1fr}}
+  .profiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media (max-width:640px){.profiles{grid-template-columns:1fr}}
+  .profile{border-radius:10px;padding:18px;border:2px solid}
+  .profile.low{border-color:var(--pink)} .profile.high{border-color:var(--navy)}
+  .profile h4{margin:0 0 6px}
+  .profile .big{font-size:1.6rem;font-weight:700}
+  ol.methods li{margin-bottom:10px}
+  code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:.9em}
+  table{border-collapse:collapse;width:100%;font-size:.95rem}
+  td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  .note{font-size:.92rem;color:var(--muted)}
+  footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem}
+  a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">PISA 2025 · Colombia · Análisis estadístico</p>
+    <h1>¿Es solo pobreza? Ciencias en Colombia, PISA 2025</h1>
+    <p><strong>José Carlos Pinzón Peña</strong> · Administración de Empresas, Universidad Nacional de Colombia, Sede Manizales</p>
+    <p>Póster presentado en el 2.º Workshop Internacional de Estadística, UNAL Sede Manizales, noviembre de 2026.</p>
+    <div class="links">
+      <a href="poster/poster_pisa_2025.pdf">Póster (PDF)</a>
+      <a href="resumen/resumen_pisa_2025_es.pdf">Resumen (PDF)</a>
+      <a href="resumen/summary_pisa_2025_en.pdf">Summary in English</a>
+      <a href="https://github.com/josepinzonp/pisa-2025-colombia">Código en R</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>La pregunta</h2>
+    <p>Colombia saca 413,7 puntos en ciencias en PISA 2025, 70 menos que el promedio de la OCDE. La explicación habitual es la pobreza. Con 7.268 estudiantes de 15 años en 266 colegios, que representan a unos 597.000 jóvenes, este proyecto pregunta:</p>
+    <p class="question">¿La mente del estudiante, el clima escolar y el apoyo del profesor se asocian con el puntaje en ciencias más allá del origen socioeconómico?</p>
+    <div class="stats">
+      <div class="stat red"><b>413,7</b><span>puntos en ciencias (EE 3,3), frente a 483,5 de la OCDE</span></div>
+      <div class="stat"><b>+15</b><span>puntos sobre lo esperado para el nivel socioeconómico del país</span></div>
+      <div class="stat"><b>95</b><span>puntos de brecha entre el 25 % de mayor y el 25 % de menor nivel socioeconómico</span></div>
+      <div class="stat"><b>+5,4</b><span>puntos de R² que suma la mente del estudiante sobre el origen</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>1. Colombia rinde más de lo esperado</h2>
+    <p>Entre 88 países, el puntaje en ciencias sube con el nivel socioeconómico medio. Colombia queda 15 puntos por encima de la línea: no es solo pobreza.</p>
+    <figure>
+      <img src="figuras/fig2_ciencias_vs_escs_paises.png" alt="Diagrama de dispersión de 88 países: puntaje medio en ciencias contra nivel socioeconómico medio; Colombia en rojo, 15 puntos sobre la tendencia" loading="lazy">
+      <figcaption>Fig. 2. Ciencias y nivel socioeconómico en 88 países. Colombia en rojo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>2. Pero por dentro las brechas son enormes</h2>
+    <p>Las diferencias dentro de Colombia superan la distancia con la OCDE (70 puntos): 95 por nivel socioeconómico y 86 entre colegios públicos y privados. Todas las brechas son significativas, incluida la de sexo (7 puntos, EE 2,9).</p>
+    <figure>
+      <img src="figuras/fig3_brechas_colombia.png" alt="Brechas en el puntaje de ciencias dentro de Colombia: nivel socioeconómico 95, tipo de colegio 86, repitencia 68, zona 53 y sexo 7 puntos" loading="lazy">
+      <figcaption>Fig. 3. Brechas dentro de Colombia (BRR + reglas de Rubin).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>3. Además del origen, lo que más suma es la mente</h2>
+    <p>Con una regresión por bloques, el origen y los controles explican el 31,9 % de la variación. La mente del estudiante lo lleva a 37,4 %; el clima escolar y la docencia suman menos de un punto más (38,7 %). La curiosidad (+16 puntos por desviación estándar) pesa casi como el nivel socioeconómico (+19,6).</p>
+    <div class="two">
+      <figure>
+        <img src="figuras/fig5_r2_por_modelo.png" alt="R² por modelo: M0 31,9 %, M1 37,4 %, M2 38,0 %, M3 38,7 %" loading="lazy">
+        <figcaption>R² de los modelos M0 a M3 (promedio de 10 bases).</figcaption>
+      </figure>
+      <figure>
+        <img src="figuras/fig4_coeficientes_m3.png" alt="Coeficientes del modelo M3: nivel socioeconómico +19,6, curiosidad +16,0, perseverancia +8,6, disciplina +7,6, metas -5,8, apoyo docente -7,4" loading="lazy">
+        <figcaption>Fig. 4. Coeficientes de M3 (IC 95 %). Apoyo docente: probable causalidad inversa; metas: supresión.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>4. Tres métodos llegan a lo mismo</h2>
+    <p>Para predecir quién supera el promedio, una regresión logística (AUC 0,80) y un random forest de 500 árboles (AUC fuera de la bolsa 0,79) rinden prácticamente igual y ordenan las variables de forma parecida: nivel socioeconómico, repitencia y curiosidad encabezan la lista.</p>
+    <figure>
+      <img src="figuras/fig6_rf_importancia.png" alt="Importancia de variables en el random forest: ESCS 100, repitió 87, curiosidad 54, tipo de colegio 46, perseverancia 39" loading="lazy">
+      <figcaption>Importancia por permutación en el random forest (la mayor = 100).</figcaption>
+    </figure>
+    <h3>Dos estudiantes, dos destinos</h3>
+    <p>Según la probabilidad que asigna el random forest, el 10 % menos favorecido y el 10 % más favorecido se ven así:</p>
+    <div class="profiles">
+      <div class="profile low">
+        <h4>10 % menos favorecido</h4>
+        <p>Público (99 %), repitió (89 %), rural (76 %), nivel socioeconómico bajo. Curiosidad −0,9 DE, perseverancia −0,8 DE.</p>
+        <p class="big">11 % supera el promedio · 332 pts</p>
+      </div>
+      <div class="profile high">
+        <h4>10 % más favorecido</h4>
+        <p>Privado (84 %), no repitió (99 %), ciudad grande (53 %), nivel socioeconómico alto. Curiosidad +0,6 DE, perseverancia +0,5 DE.</p>
+        <p class="big">92 % supera el promedio · 521 pts</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo se hizo</h2>
+    <ol class="methods">
+      <li><strong>Pesos y réplicas BRR.</strong> Los estudiantes de un mismo colegio se parecen, así que cada estimación se repite con 80 pesos de réplica (Fay, k = 0,5). El error estándar de la media pasa de 1,1 (fórmula clásica) a 3,3.</li>
+      <li><strong>Valores plausibles y reglas de Rubin.</strong> PISA da 10 valores plausibles por estudiante; cada modelo se estima 10 veces y se combina.</li>
+      <li><strong>Imputación múltiple (MICE).</strong> Quienes no responden los cuestionarios sacan 63 a 97 puntos menos; borrarlos sesgaría el análisis.</li>
+      <li><strong>Regresión por bloques</strong> (origen → mente → clima escolar → docencia), <strong>regresión logística</strong> y <strong>random forest</strong>.</li>
+    </ol>
+    <figure style="max-width:560px">
+      <img src="figuras/fig1b_brr_80_replicas.png" alt="Histograma de la media de ciencias en las 80 réplicas BRR de Colombia, centrado en 413,7" loading="lazy">
+      <figcaption>Fig. 1b. Las 80 réplicas BRR de Colombia (primer valor plausible).</figcaption>
+    </figure>
+    <p>Todo el análisis está en R (<code>survey</code>, <code>mice</code>, <code>ranger</code>, <code>ggplot2</code>), en nueve scripts que van de los descriptivos a las figuras del póster. Los microdatos son públicos y se descargan de la OCDE.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Conclusión</h2>
+    <p>No es solo pobreza. Colombia rinde más de lo esperado para su nivel socioeconómico, pero sus brechas internas son mayores que su distancia con la OCDE. Además del origen, la curiosidad y la perseverancia son lo que más se asocia con aprender ciencias. Son asociaciones, no causas, pero son rasgos que se pueden trabajar en el aula.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Datos: OECD (2026), PISA 2025 Database. Código bajo licencia MIT.
+    <a href="https://github.com/josepinzonp/pisa-2025-colombia">Ver el repositorio</a>.
+  </div>
+</footer>
+</body>
+</html>
