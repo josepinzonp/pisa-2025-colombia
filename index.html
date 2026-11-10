@@ -60,9 +60,9 @@
     <p><strong>José Carlos Pinzón Peña</strong> · Administración de Empresas, Universidad Nacional de Colombia, Sede Manizales</p>
     <p>Póster presentado en el 2.º Workshop Internacional de Estadística, UNAL Sede Manizales, noviembre de 2026.</p>
     <div class="links">
-      <a href="poster/poster_pisa_2025.pdf">Póster (PDF)</a>
-      <a href="resumen/resumen_pisa_2025_es.pdf">Resumen (PDF)</a>
-      <a href="resumen/summary_pisa_2025_en.pdf">Summary in English</a>
+      <a href="poster_pisa_2025.pdf">Póster (PDF)</a>
+      <a href="resumen_pisa_2025_es.pdf">Resumen (PDF)</a>
+      <a href="summary_pisa_2025_en.pdf">Summary in English</a>
       <a href="https://github.com/josepinzonp/pisa-2025-colombia">Código en R</a>
     </div>
   </div>
@@ -88,7 +88,7 @@
     <h2>1. Colombia rinde más de lo esperado</h2>
     <p>Entre 88 países, el puntaje en ciencias sube con el nivel socioeconómico medio. Colombia queda 15 puntos por encima de la línea: no es solo pobreza.</p>
     <figure>
-      <img src="figuras/fig2_ciencias_vs_escs_paises.png" alt="Diagrama de dispersión de 88 países: puntaje medio en ciencias contra nivel socioeconómico medio; Colombia en rojo, 15 puntos sobre la tendencia" loading="lazy">
+      <img src="fig2_ciencias_vs_escs_paises.png" alt="Diagrama de dispersión de 88 países: puntaje medio en ciencias contra nivel socioeconómico medio; Colombia en rojo, 15 puntos sobre la tendencia" loading="lazy">
       <figcaption>Fig. 2. Ciencias y nivel socioeconómico en 88 países. Colombia en rojo.</figcaption>
     </figure>
   </div>
@@ -99,7 +99,7 @@
     <h2>2. Pero por dentro las brechas son enormes</h2>
     <p>Las diferencias dentro de Colombia superan la distancia con la OCDE (70 puntos): 95 por nivel socioeconómico y 86 entre colegios públicos y privados. Todas las brechas son significativas, incluida la de sexo (7 puntos, EE 2,9).</p>
     <figure>
-      <img src="figuras/fig3_brechas_colombia.png" alt="Brechas en el puntaje de ciencias dentro de Colombia: nivel socioeconómico 95, tipo de colegio 86, repitencia 68, zona 53 y sexo 7 puntos" loading="lazy">
+      <img src="fig3_brechas_colombia.png" alt="Brechas en el puntaje de ciencias dentro de Colombia: nivel socioeconómico 95, tipo de colegio 86, repitencia 68, zona 53 y sexo 7 puntos" loading="lazy">
       <figcaption>Fig. 3. Brechas dentro de Colombia (BRR + reglas de Rubin).</figcaption>
     </figure>
   </div>
@@ -111,11 +111,11 @@
     <p>Con una regresión por bloques, el origen y los controles explican el 31,9 % de la variación. La mente del estudiante lo lleva a 37,4 %; el clima escolar y la docencia suman menos de un punto más (38,7 %). La curiosidad (+16 puntos por desviación estándar) pesa casi como el nivel socioeconómico (+19,6).</p>
     <div class="two">
       <figure>
-        <img src="figuras/fig5_r2_por_modelo.png" alt="R² por modelo: M0 31,9 %, M1 37,4 %, M2 38,0 %, M3 38,7 %" loading="lazy">
+        <img src="fig5_r2_por_modelo.png" alt="R² por modelo: M0 31,9 %, M1 37,4 %, M2 38,0 %, M3 38,7 %" loading="lazy">
         <figcaption>R² de los modelos M0 a M3 (promedio de 10 bases).</figcaption>
       </figure>
       <figure>
-        <img src="figuras/fig4_coeficientes_m3.png" alt="Coeficientes del modelo M3: nivel socioeconómico +19,6, curiosidad +16,0, perseverancia +8,6, disciplina +7,6, metas -5,8, apoyo docente -7,4" loading="lazy">
+        <img src="fig4_coeficientes_m3.png" alt="Coeficientes del modelo M3: nivel socioeconómico +19,6, curiosidad +16,0, perseverancia +8,6, disciplina +7,6, metas -5,8, apoyo docente -7,4" loading="lazy">
         <figcaption>Fig. 4. Coeficientes de M3 (IC 95 %). Apoyo docente: probable causalidad inversa; metas: supresión.</figcaption>
       </figure>
     </div>
@@ -127,7 +127,7 @@
     <h2>4. Tres métodos llegan a lo mismo</h2>
     <p>Para predecir quién supera el promedio, una regresión logística (AUC 0,80) y un random forest de 500 árboles (AUC fuera de la bolsa 0,79) rinden prácticamente igual y ordenan las variables de forma parecida: nivel socioeconómico, repitencia y curiosidad encabezan la lista.</p>
     <figure>
-      <img src="figuras/fig6_rf_importancia.png" alt="Importancia de variables en el random forest: ESCS 100, repitió 87, curiosidad 54, tipo de colegio 46, perseverancia 39" loading="lazy">
+      <img src="fig6_rf_importancia.png" alt="Importancia de variables en el random forest: ESCS 100, repitió 87, curiosidad 54, tipo de colegio 46, perseverancia 39" loading="lazy">
       <figcaption>Importancia por permutación en el random forest (la mayor = 100).</figcaption>
     </figure>
     <h3>Dos estudiantes, dos destinos</h3>
@@ -157,7 +157,7 @@
       <li><strong>Regresión por bloques</strong> (origen → mente → clima escolar → docencia), <strong>regresión logística</strong> y <strong>random forest</strong>.</li>
     </ol>
     <figure style="max-width:560px">
-      <img src="figuras/fig1b_brr_80_replicas.png" alt="Histograma de la media de ciencias en las 80 réplicas BRR de Colombia, centrado en 413,7" loading="lazy">
+      <img src="fig1b_brr_80_replicas.png" alt="Histograma de la media de ciencias en las 80 réplicas BRR de Colombia, centrado en 413,7" loading="lazy">
       <figcaption>Fig. 1b. Las 80 réplicas BRR de Colombia (primer valor plausible).</figcaption>
     </figure>
     <p>Todo el análisis está en R (<code>survey</code>, <code>mice</code>, <code>ranger</code>, <code>ggplot2</code>), en nueve scripts que van de los descriptivos a las figuras del póster. Los microdatos son públicos y se descargan de la OCDE.</p>

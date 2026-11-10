@@ -4,7 +4,7 @@
 
 Póster presentado en el **2.º Workshop Internacional de Estadística** (UNAL Sede Manizales, 5 y 6 de noviembre de 2026).
 
-📄 [Póster en PDF](poster/poster_pisa_2025.pdf) · 🌐 [Página del proyecto](https://josepinzonp.github.io/pisa-2025-colombia/) · 📝 [Resumen de una página](resumen/resumen_pisa_2025_es.pdf) ([English](resumen/summary_pisa_2025_en.pdf))
+📄 [Póster en PDF](poster_pisa_2025.pdf) · 🌐 [Página del proyecto](https://josepinzonp.github.io/pisa-2025-colombia/) · 📝 [Resumen de una página](resumen_pisa_2025_es.pdf) ([English](summary_pisa_2025_en.pdf))
 
 ---
 
@@ -33,13 +33,13 @@ Colombia saca **413,7 puntos** en ciencias en PISA 2025, 70 menos que el promedi
 
 **Conclusión.** No es solo pobreza. Colombia rinde 15 puntos más de lo esperado para su nivel socioeconómico, pero por dentro sus brechas (95 puntos por nivel socioeconómico, 86 entre público y privado) superan la distancia con la OCDE. Además del origen, lo que más suma es la mente del estudiante: la curiosidad pesa casi como el nivel socioeconómico. Regresión lineal, logística y random forest llegan a la misma conclusión. Son **asociaciones, no causas**, pero la curiosidad y la perseverancia se pueden trabajar en el aula.
 
-![Ciencias y nivel socioeconómico en 88 países](figuras/fig2_ciencias_vs_escs_paises.png)
+![Ciencias y nivel socioeconómico en 88 países](fig2_ciencias_vs_escs_paises.png)
 *Fig. 2. Ciencias y nivel socioeconómico en 88 países: Colombia, 15 puntos sobre lo esperado.*
 
-![Brechas dentro de Colombia](figuras/fig3_brechas_colombia.png)
+![Brechas dentro de Colombia](fig3_brechas_colombia.png)
 *Fig. 3. Brechas dentro de Colombia (todas significativas; BRR + Rubin).*
 
-![Coeficientes del modelo M3](figuras/fig4_coeficientes_m3.png)
+![Coeficientes del modelo M3](fig4_coeficientes_m3.png)
 *Fig. 4. Coeficientes del modelo M3 (IC 95 %). Apoyo docente: probable causalidad inversa; metas: efecto de supresión.*
 
 ## Datos
@@ -58,7 +58,8 @@ Colombia saca **413,7 puntos** en ciencias en PISA 2025, 70 menos que el promedi
 pisa-2025-colombia/
 ├── CY09_MS_STU_PUF/CY09_MS_STU_PUF.sav
 ├── CY09_MS_SCH_PUF/CY09_MS_SCH_PUF.sav   (el script 02 lo busca en cualquier subcarpeta)
-└── scripts/
+├── 01_descriptivos_pisa.R ... 05_graficos_poster.R
+└── README.md
 ```
 
 ## Métodos
@@ -74,9 +75,9 @@ PISA no es una muestra aleatoria simple, así que cada cálculo respeta su dise�
 4. **Regresión por bloques (M0 a M3)** con índices estandarizados: origen y controles, luego mente, clima escolar y docencia, para ver cuánto R² suma cada bloque.
 5. **Regresión logística** (superar el promedio de la OCDE) y **random forest** (`ranger`, 500 árboles por base) como contraste no lineal; se comparan con AUC e importancia por permutación.
 
-![Variación explicada por cada modelo](figuras/fig5_r2_por_modelo.png)
+![Variación explicada por cada modelo](fig5_r2_por_modelo.png)
 
-![Importancia de variables en el random forest](figuras/fig6_rf_importancia.png)
+![Importancia de variables en el random forest](fig6_rf_importancia.png)
 
 ## Cómo reproducir el análisis
 
@@ -88,30 +89,28 @@ Requisitos: **R ≥ 4.3** y RStudio. Cada script instala los paquetes que le fal
 
 | Script | Qué hace |
 |---|---|
-| `scripts/01_descriptivos_pisa.R` | Carga la base, filtra Colombia, faltantes, descriptivos ponderados con BRR y valores plausibles |
-| `scripts/01b_escs_normalidad.R` | Distribución del ESCS, comparación con la OCDE; guarda la base de Colombia en `.rds` |
-| `scripts/01c_escs_media_desviacion.R` | Comparación entre países: ciencias vs. nivel socioeconómico (los +15 puntos) |
-| `scripts/02_preparacion_imputacion.R` | Une la base de colegios, recodifica, estandariza índices e imputa con MICE |
-| `scripts/03_regresion_bloques.R` | Modelos M0 a M3 con valores plausibles, BRR y Rubin; diagnóstico (Breusch-Pagan) |
-| `scripts/04_logistica_random_forest.R` | Regresión logística, random forest y comparación de ambos |
-| `scripts/04c_perfiles_extremos.R` | Perfiles del 10 % menos y más favorecido según el random forest |
-| `scripts/05_graficos_poster.R` | Figuras finales del póster |
-| `scripts/04b_practica_random_forest.R` | (Opcional) práctica guiada de random forest |
+| `01_descriptivos_pisa.R` | Carga la base, filtra Colombia, faltantes, descriptivos ponderados con BRR y valores plausibles |
+| `01b_escs_normalidad.R` | Distribución del ESCS, comparación con la OCDE; guarda la base de Colombia en `.rds` |
+| `01c_escs_media_desviacion.R` | Comparación entre países: ciencias vs. nivel socioeconómico (los +15 puntos) |
+| `02_preparacion_imputacion.R` | Une la base de colegios, recodifica, estandariza índices e imputa con MICE |
+| `03_regresion_bloques.R` | Modelos M0 a M3 con valores plausibles, BRR y Rubin; diagnóstico (Breusch-Pagan) |
+| `04_logistica_random_forest.R` | Regresión logística, random forest y comparación de ambos |
+| `04c_perfiles_extremos.R` | Perfiles del 10 % menos y más favorecido según el random forest |
+| `05_graficos_poster.R` | Figuras finales del póster |
+| `04b_practica_random_forest.R` | (Opcional) práctica guiada de random forest |
 
 Los resultados (tablas `.csv` y gráficos `.png`) se guardan en subcarpetas `salidas_*` junto a los datos. La imputación y el random forest tardan varios minutos.
 
 ## Estructura
 
-```
-├── README.md
-├── index.html            página del proyecto (GitHub Pages)
-├── scripts/              código en R, fases 1 a 5
-├── figuras/              figuras del póster y de los modelos
-├── poster/               póster en PDF (90 × 120 cm)
-├── resumen/              resumen de una página (español e inglés)
-├── LICENSE
-└── .gitignore            excluye los microdatos de PISA
-```
+Todos los archivos están en la raíz del repositorio:
+
+- `README.md` y `index.html` (página del proyecto en GitHub Pages)
+- `01_...R` a `05_...R`: código en R, fases 1 a 5
+- `fig1a_...png` a `fig6_...png`: figuras del póster y de los modelos
+- `poster_pisa_2025.pdf`: póster (90 × 120 cm)
+- `resumen_pisa_2025_es.pdf` y `summary_pisa_2025_en.pdf`: resumen de una página
+- `LICENSE` y `.gitignore` (excluye los microdatos de PISA)
 
 ## Referencias
 
